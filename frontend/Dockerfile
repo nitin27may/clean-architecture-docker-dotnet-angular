@@ -22,7 +22,7 @@ RUN pnpm run build
 # Stage 2: Serve app with nginx server
 
 # Use official nginx image as the base image
-FROM nginx:1.30-alpine
+FROM nginx:1.31-alpine
 
 # Remove default Nginx website and configuration
 RUN rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d/default.conf
