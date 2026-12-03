@@ -1,5 +1,5 @@
 # Nginx stable, pinned to a minor line so Dependabot can propose upgrades
-FROM nginx:1.30-alpine
+FROM nginx:1.31-alpine
 # Copy the main nginx.conf
 COPY nginx.conf /etc/nginx/nginx.conf
 
