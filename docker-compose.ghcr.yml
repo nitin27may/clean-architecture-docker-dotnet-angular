@@ -39,7 +39,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres18_data:/var/lib/postgresql
+      - postgres19_data:/var/lib/postgresql
       - ./scripts:/docker-entrypoint-initdb.d
     networks:
       - postgres_network
@@ -70,9 +70,10 @@ services:
       - postgres_network
 
 volumes:
-  # PostgreSQL 18+ keeps its data under /var/lib/postgresql/<major>/, so the volume is mounted one
-  # level up and renamed. A postgres_data volume from the PostgreSQL 17 setup is left untouched.
-  postgres18_data:
+  # PostgreSQL keeps its data under /var/lib/postgresql/<major>/, so the volume is mounted one level
+  # up. A major upgrade gets a new volume and leaves the previous one untouched; see "Upgrading from
+  # PostgreSQL 18" in README.md to move the data across.
+  postgres19_data:
 
 networks:
   postgres_network:

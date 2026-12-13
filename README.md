@@ -144,6 +144,31 @@ docker-compose up --build
 - Scalar API Docs: http://localhost/scalar/v1
 - pgAdmin: http://localhost:5050
 
+### Upgrading from PostgreSQL 18
+
+The compose files now run PostgreSQL 19 on a new volume (`postgres19_data`). A PostgreSQL 19 server cannot read PostgreSQL 18 data files, so an existing database has to be dumped and restored. Your old `postgres18_data` volume is not modified or removed. Fresh installs need none of this.
+
+Run these with the same compose file you normally use (add `-f docker-compose.ghcr.yml` for the pre-built images):
+
+```bash
+# 1. Before pulling this change, with the PostgreSQL 18 stack still running:
+#    stop everything that writes, then dump the database.
+docker compose stop api frontend nginx pgadmin
+docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists' > contacts-pg18.sql
+docker compose down            # no -v: keep the old volume
+
+# 2. Update, then start only the database. It initialises with the seed data.
+git pull
+docker compose up -d postgres
+until docker compose exec -T postgres pg_isready -h localhost; do sleep 2; done
+
+# 3. Replace the seed data with your dump, then start the rest.
+docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < contacts-pg18.sql
+docker compose up -d
+```
+
+If you already pulled the change, check out the previous commit, run step 1, then return to the current one. Keep `contacts-pg18.sql` and the old volume until you have checked the data. The dump contains user records and password hashes, so delete it afterwards and do not commit it.
+
 ### 👤 Default Users
 
 | Username | Password | Role |
