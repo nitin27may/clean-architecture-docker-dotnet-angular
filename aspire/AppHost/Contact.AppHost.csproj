@@ -16,6 +16,8 @@
     <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="Aspire.Hosting.PostgreSQL" />
     <PackageReference Include="Aspire.Hosting.JavaScript" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" VersionOverride="1.22.0" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" VersionOverride="1.22.0" />
   </ItemGroup>
 
 </Project>
